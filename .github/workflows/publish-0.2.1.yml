@@ -1,0 +1,27 @@
+name: Publish Ember 0.2.1
+on:
+  push:
+    branches: [publish-0.2.1]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'opticon492-bot/ember-releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify and publish the portable Windows beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/tarball/$GITHUB_SHA" > source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1 --wildcards '*/payload/*'
+          cat payload/part-0[0-8] > Ember-win64.zip
+          echo '4b57cc28db051a4e906b744c4b27387dec513667bc00b3ae635aabb8522bffe2  Ember-win64.zip' | sha256sum -c -
+          unzip -tq Ember-win64.zip
+          gh release create v0.2.1 Ember-win64.zip payload/latest.json \
+            --target 884325bdd49ae24ec931c6e000f03a0d4328a130 --latest \
+            --title 'Ember 0.2.1 · Windows beta' \
+            --notes 'Windows x64 portable beta. Extract all files to a writable folder and open ember.exe. A beta password is required on first launch. This build supports Cryptomatte and signed automatic updates. The ZIP contains an unsigned Windows executable. SHA-256 for the ZIP is `4b57cc28db051a4e906b744c4b27387dec513667bc00b3ae635aabb8522bffe2`.'

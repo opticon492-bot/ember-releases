@@ -1,0 +1,9 @@
+{
+  "version": "0.2.1",
+  "platform": "windows-x64",
+  "url": "https://github.com/opticon492-bot/ember-releases/releases/latest/download/Ember-win64.zip",
+  "versioned_url": "https://github.com/opticon492-bot/ember-releases/releases/download/v0.2.1/Ember-win64.zip",
+  "sha256": "4b57cc28db051a4e906b744c4b27387dec513667bc00b3ae635aabb8522bffe2",
+  "bytes": 66353740,
+  "format": "portable-zip"
+}
