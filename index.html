@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#080808">
 <title>Ember — A 3D renderer for Windows</title>
 <meta name="description" content="Light a scene, shape materials, and render stills or animated shots in Ember. Explore the Windows preview and watch a rendered animation.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=020">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=021">
 <script src="site.js?v=020" defer></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#home"><img width="32" height="32" src="mark.svg" alt="">Ember</a>
 <nav aria-label="Main"><a href="#workflow">Workflow</a><a href="#scenes">Scenes</a><a href="https://ember-render-studio.roundeddart512.chatgpt.site/">Tester sign-in</a></nav>
-<a class="outline" href="#release">Updates · 0.2.0</a></header>
+<a class="outline" href="#release">Updates · 0.2.1</a></header>
 <main id="home">
 <section class="hero wrap">
 <div class="copy">
@@ -55,6 +55,13 @@
 <section class="wrap block" id="release" aria-labelledby="updates">
 <div class="eyebrow"><i></i> UPDATE HISTORY</div>
 <h2 id="updates">What’s new in Ember<span>.</span></h2>
+<div id="v0-2-1" class="release access-update">
+<div><a class="version" href="#v0-2-1">0.2.1 · Windows beta</a><h3>Unlock once, stay updated</h3><p>Shared directly with testers</p></div>
+<div><p>Open Ember and enter the beta password once for your Windows account. After activation you can work offline. Ember checks for signed updates at launch and every six hours while open. Downloaded updates install the next time you open the desktop app.</p>
+<details><summary>Moving from an earlier build</summary><p>Get the 0.2.1 ZIP and password from the person who invited you. Extract the ZIP into a new writable folder, keep the DLLs beside ember.exe and open it. Earlier builds require this one manual upgrade.</p></details>
+<details><summary>Checking for updates</summary><p>Open Settings and choose Check for updates. Once a new build is ready, finish your render, save your work and reopen Ember. This beta updates the renderer executable. Changes to bundled libraries will require a new ZIP.</p></details>
+<details><summary>Using command-line tools or MCP</summary><p>Unlock Ember first in the same Windows account. Command-line renders and MCP jobs do not start a desktop update in the middle of a job.</p></details>
+</div></div>
 <div id="v0-2-0" class="update">
 <div class="notes">
 <a class="version" href="#v0-2-0">0.2.0 · Preview</a>
@@ -66,7 +73,7 @@
 <p>To group objects, select each in Scene and enter the same <b>Cryptomatte asset</b> name. Save your project. Choose EXR for a still or an animation sequence.</p>
 <p>In Blender’s compositor, add a Cryptomatte node, choose Image as its source and load the EXR. Pick CryptoObject, CryptoMaterial or CryptoAsset and use the eyedropper.</p></details>
 <details><summary>What we tested</summary><p>Blender 5.3 read all three mattes. The object mask matched Ember’s sample coverage pixel for pixel, and the IDs stayed consistent across the camera cut at frame 37. Nuke and Fusion haven’t been tested yet.</p></details>
-<details><summary>Build availability</summary><p>This is a development preview. The earlier 0.1.0 build does not include Cryptomatte. Windows downloads and automatic updates are not available on this page yet.</p></details>
+<details><summary>Build availability</summary><p>Cryptomatte first appeared in the 0.2.0 preview and is included in 0.2.1. The 0.1.0 build does not include it.</p></details>
 </div>
 <div class="compare">
 <img id="pass" src="beauty.png" width="800" height="450" loading="lazy" alt="Nine pendulums in the Wave scene">

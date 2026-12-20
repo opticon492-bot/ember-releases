@@ -79,3 +79,5 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(6px)}.dialog-head{padding
 .previous{margin-top:3rem;padding-top:3rem;border-top:1px solid var(--edge)}
 .update,.previous{scroll-margin-top:2rem}
 @media(max-width:900px){.update{display:flex;flex-direction:column;gap:2rem}.compare{width:100%}}
+.access-update{margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--edge)}
+.access-update h3{margin-top:1rem}
