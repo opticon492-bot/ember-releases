@@ -12,7 +12,7 @@
 <body>
 <header class="wrap"><a class="brand" href="#home"><img width="32" height="32" src="mark.svg" alt="">Ember</a>
 <nav aria-label="Main"><a href="#workflow">Workflow</a><a href="#scenes">Scenes</a><a href="#v0-2-1">Installation</a></nav>
-<a class="outline" href="#release">Updates · 0.2.1</a></header>
+<a class="outline" href="#release">Updates · 0.3.0 preview</a></header>
 <main id="home">
 <section class="hero wrap">
 <div class="copy">
@@ -56,6 +56,14 @@
 <section class="wrap block" id="release" aria-labelledby="updates">
 <div class="eyebrow"><i></i> UPDATE HISTORY</div>
 <h2 id="updates">What’s new in Ember<span>.</span></h2>
+<div id="v0-3-0" class="release access-update">
+<div><a class="version" href="#v0-3-0">0.3.0 · In development</a><h3>GPU path tracing</h3><p>Local preview · Public download remains 0.2.1</p></div>
+<div><p>Ember can now render stills and animation frames on an NVIDIA GPU using OptiX. The preview handles opaque, untextured meshes, metal, clear coat, rectangular lights and a constant sky. CPU remains the default.</p>
+<details open><summary>Wave benchmark on the 0.3.0 development build</summary>
+<p>On one Windows PC with a Ryzen 9 7900X and an RTX 4080, the wide shot took 4.68 seconds on CPU and 0.82 seconds on GPU (5.7× faster). The close-up took 5.51 seconds on CPU and 0.66 seconds on GPU (8.4× faster).</p>
+<p>Frames 36 and 37 at 1280 × 720 with 16 camera samples per pixel, fixed seed and denoising off. Times include startup and EXR output. Each is the median of three runs after one warm-up. The GPU uses a different shading model. Mean linear RGB was 0.84% higher on the wide shot and 2.57% higher on the close-up. Individual pixels can differ more.</p></details>
+<details><summary>When Ember switches to CPU</summary><p>Textures, HDR environments, glass, subsurface scattering, other lamp types, depth of field, adaptive sampling and Cryptomatte still use CPU. Ember reports the fallback reason. The new GPU plugin will require a full ZIP when released.</p></details></div>
+</div>
 <div id="v0-2-1" class="release access-update">
 <div><a class="version" href="#v0-2-1">0.2.1 · Windows beta</a><h3>Unlock once, stay updated</h3><p>Portable ZIP · 66.4 MB</p><a class="solid get-ember" href="https://github.com/opticon492-bot/ember-releases/releases/download/v0.2.1/Ember-win64.zip"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>Download for Windows</a></div>
 <div><p>Open Ember and enter the beta password once for your Windows account. After activation you can work offline. Ember checks for signed updates at launch and every six hours while open. Downloaded updates install the next time you open the desktop app.</p>
@@ -93,7 +101,7 @@
 <div><p>Play animated scenes, scrub a timeline and cut between cameras. This build supports glTF skinning and morph targets, numbered geometry caches, EXR and PNG sequences, and MP4 export through FFmpeg.</p>
 <details><summary>System requirements</summary><p>Final frames use CPU path tracing. Ember requires Windows x64 and an x86-64-v3 CPU with AVX2. The viewport uses OpenGL. MP4 requires FFmpeg with libx264. Opening .hip projects requires Houdini and a compatible license.</p></details>
 <details><summary>Current limitations</summary><p>Scenes must fit in memory. USD shader translation is partial. Bake character rigs to meshes for USD workflows. Native VDB volume rendering and curve hair are unsupported.</p></details>
-<details><summary>In planning</summary><p>GPU rendering, particle effects, Blender and Unreal scene transfer, and render farm controls for local and remote workers are under consideration. No release dates are set.</p></details>
+<details><summary>In planning</summary><p>Particle effects, Blender and Unreal scene transfer, and render farm controls for local and remote workers are under consideration. No release dates are set.</p></details>
 </div></div>
 </section>
 </main>
