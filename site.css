@@ -81,3 +81,7 @@ dialog::backdrop{background:#000d;backdrop-filter:blur(6px)}.dialog-head{padding
 @media(max-width:900px){.update{display:flex;flex-direction:column;gap:2rem}.compare{width:100%}}
 .access-update{margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--edge)}
 .access-update h3{margin-top:1rem}
+.copy .beta-info{font-size:.9rem;margin-top:1rem;line-height:1.6;max-width:100%}
+.checksum{overflow-wrap:anywhere;display:block;margin:0 0 1rem;color:var(--muted)}
+@media(max-width:1050px){.actions{gap:8px}.actions .solid,.actions .outline{padding:12px 13px;font-size:.88rem}}
+@media(max-width:375px){.actions .solid,.actions .outline{justify-content:center;width:100%}}
