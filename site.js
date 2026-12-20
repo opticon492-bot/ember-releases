@@ -20,3 +20,12 @@ $("#play").onclick = () => {
 $("#close").onclick = () => modal.close();
 modal.onclick = e => { if(e.target===modal) modal.close(); };
 modal.onclose = () => clip.pause();
+const passes = document.querySelectorAll(".passes button");
+for (const option of passes) {
+  option.addEventListener("click", () => {
+    for (const button of passes) button.setAttribute("aria-pressed", String(button === option));
+    $("#pass").src = option.dataset.pass + ".png";
+    $("#pass").alt = option.dataset.caption;
+    $("#pass-label").textContent = option.dataset.caption;
+  });
+}

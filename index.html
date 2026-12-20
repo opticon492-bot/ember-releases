@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#080808">
 <title>Ember — A 3D renderer for Windows</title>
 <meta name="description" content="Light a scene, shape materials, and render stills or animated shots in Ember. Explore the Windows preview and watch a rendered animation.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=020">
+<script src="site.js?v=020" defer></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#home"><img width="32" height="32" src="mark.svg" alt="">Ember</a>
-<nav aria-label="Main"><a href="#workflow">Workflow</a><a href="#scenes">Scenes</a><a href="#release">Releases</a></nav>
-<a class="outline" href="https://ember-render-studio.roundeddart512.chatgpt.site/">Tester sign-in</a></header>
+<nav aria-label="Main"><a href="#workflow">Workflow</a><a href="#scenes">Scenes</a><a href="https://ember-render-studio.roundeddart512.chatgpt.site/">Tester sign-in</a></nav>
+<a class="outline" href="#release">Updates · 0.2.0</a></header>
 <main id="home">
 <section class="hero wrap">
 <div class="copy">
@@ -52,14 +52,42 @@
 <article><div class="image"><video src="wave.mp4" muted controls playsinline preload="metadata" aria-label="Wave, a three-second animation of swinging pendulums"></video></div><h3>Wave</h3><p>A 72-frame USD animation. Watch the wide shot cut to the detail camera at frame 37.</p><a class="download" href="https://ember-render-studio.roundeddart512.chatgpt.site/#scenes">Get project <small>Sign in ↗</small></a></article>
 </div>
 </section>
-<section class="wrap block release" id="release"><div><div class="eyebrow"><i></i> RELEASE NOTES</div><h2>Ember <span>0.1.0</span></h2><p>Windows x64 · Invite-only beta</p><a class="solid" href="https://ember-render-studio.roundeddart512.chatgpt.site/#release">Open private preview</a></div>
-<div><h3>Animation and camera cuts</h3><p>This build adds timeline playback, glTF skinning and morph targets, numbered cache sequences, camera cuts and MP4 export.</p>
-<details><summary>System requirements</summary><p>Final frames use CPU path tracing. Ember requires Windows x64 and an x86-64-v3 CPU with AVX2. The viewport requires OpenGL. MP4 requires FFmpeg with libx264. Opening .hip projects requires Houdini and a compatible license.</p></details>
-<details><summary>Installation and updates</summary><p>Ember is in private testing. The Windows installer and automatic updates are still being tested. No public build is available yet.</p></details>
-<details><summary>Current limitations</summary><p>Scenes must fit in memory. USD shader translation is partial. Bake character rigs to meshes for USD workflows. Native VDB volume rendering and curve hair are not supported.</p></details></div></section>
+<section class="wrap block" id="release" aria-labelledby="updates">
+<div class="eyebrow"><i></i> UPDATE HISTORY</div>
+<h2 id="updates">What’s new in Ember<span>.</span></h2>
+<div id="v0-2-0" class="update">
+<div class="notes">
+<a class="version" href="#v0-2-0">0.2.0 · Preview</a>
+<h3>Cryptomatte for OpenEXR</h3>
+<p>Pick a single object, a shared material or an entire asset in the compositor. You can now adjust one part of a shot without rendering it again.</p>
+<p>Ember saves the names and edge coverage inside each EXR. Matte IDs follow names across frames and camera cuts. Renaming an object or material changes its ID.</p>
+<details><summary>Try it in 0.2.0</summary>
+<p>Enable <b>Settings → OpenEXR passes → Cryptomatte</b>. Choose 1–12 IDs per pixel. The default is six. Higher values need more memory.</p>
+<p>To group objects, select each in Scene and enter the same <b>Cryptomatte asset</b> name. Save your project. Choose EXR for a still or an animation sequence.</p>
+<p>In Blender’s compositor, add a Cryptomatte node, choose Image as its source and load the EXR. Pick CryptoObject, CryptoMaterial or CryptoAsset and use the eyedropper.</p></details>
+<details><summary>What we tested</summary><p>Blender 5.3 read all three mattes. The object mask matched Ember’s sample coverage pixel for pixel, and the IDs stayed consistent across the camera cut at frame 37. Nuke and Fusion haven’t been tested yet.</p></details>
+<details><summary>Build availability</summary><p>This is a development preview. The earlier 0.1.0 build does not include Cryptomatte. Windows downloads and automatic updates are not available on this page yet.</p></details>
+</div>
+<div class="compare">
+<img id="pass" src="beauty.png" width="800" height="450" loading="lazy" alt="Nine pendulums in the Wave scene">
+<div class="passes" role="group" aria-label="Compare Wave render passes">
+<button aria-pressed="true" data-pass="beauty" data-caption="The full render at frame 36 of Wave.">Beauty</button>
+<button aria-pressed="false" data-pass="object" data-caption="Orb0 selects the turquoise ball on the left.">Object</button>
+<button aria-pressed="false" data-pass="material" data-caption="Brass selects the gold balls, rods and fittings.">Material</button>
+<button aria-pressed="false" data-pass="asset" data-caption="Trio groups the first three pendulums into one mask.">Asset</button>
+</div>
+<p id="pass-label" aria-live="polite">The full render at frame 36 of Wave.</p>
+</div>
+</div>
+<div id="v0-1-0" class="release previous">
+<div><a class="version" href="#v0-1-0">0.1.0 · Tester build</a><h3>Animation and camera cuts</h3><p>Windows x64 · Shared directly with testers</p></div>
+<div><p>Play animated scenes, scrub a timeline and cut between cameras. This build supports glTF skinning and morph targets, numbered geometry caches, EXR and PNG sequences, and MP4 export through FFmpeg.</p>
+<details><summary>System requirements</summary><p>Final frames use CPU path tracing. Ember requires Windows x64 and an x86-64-v3 CPU with AVX2. The viewport uses OpenGL. MP4 requires FFmpeg with libx264. Opening .hip projects requires Houdini and a compatible license.</p></details>
+<details><summary>Current limitations</summary><p>Scenes must fit in memory. USD shader translation is partial. Bake character rigs to meshes for USD workflows. Native VDB volume rendering and curve hair are unsupported.</p></details>
+<details><summary>In planning</summary><p>GPU rendering, particle effects, Blender and Unreal scene transfer, and render farm controls for local and remote workers are under consideration. No release dates are set.</p></details>
+</div></div>
+</section>
 </main>
 <footer class="wrap"><a class="brand" href="#home"><img src="mark.svg" width="25" height="25" alt="">Ember</a><a href="#home">Back to top</a></footer>
 <dialog aria-labelledby="movie-title"><div class="dialog-head"><strong id="movie-title">Wave · 24 fps</strong><button aria-label="Close demo" id="close">×</button></div><video src="wave.mp4" controls playsinline muted loop preload="none" aria-label="Wave camera cut demo"></video></dialog>
 </body></html>
-
-
